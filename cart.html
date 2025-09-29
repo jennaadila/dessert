@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>LoremIpsum</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+
+  <!-- google font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,600&display=swap"
+    rel="stylesheet">
+
+  <!-- feather icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body>
+  <!-- navigation -->
+  <nav>
+    <a href="#" class="logo">Lorem<span>Ipsum</span></a>
+    <div class="menu">
+      <a class="home" href="index.html">Home</a>
+      <a class="about" href="index.html#about">About</a>
+      <a class="menus" href="index.html#menus">Menu</a>
+      <a class="faq" href="index.html#faq">FAQ</a>
+      <a class="location" href="index.html#location">Location</a>
+      <a class="contacts" href="index.html#contacts">Contacts</a>
+    </div>
+    <div class="nav-extra">
+      <div class="search-bar">
+        <input type="text">
+        <a href="#" class="search" id="search2">
+          <i data-feather="search"></i>
+        </a>
+      </div>
+      <a href="#" class="search" id="search">
+        <i data-feather="search"></i>
+      </a>
+      <a href="cart.html" id="cart">
+        <i data-feather="shopping-cart"></i>
+      </a>
+      <a href="#" id="hamburger">
+        <i data-feather="menu"></i>
+      </a>
+    </div>
+  </nav>
+  <div class="big-container">
+    <table>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+      </tr>
+      <tr>
+        <td>
+          <div class="cart-info">
+            <img src="image/img1.png" alt="">
+            <div class="cart-text">
+              <p>Menu Name</p>
+              <small>Price: $25.00</small>
+              <a href="">Remove</a>
+            </div>
+          </div>
+        </td>
+        <td><input type="number" value="1"></td>
+        <td>$25.00</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="cart-info">
+            <img src="image/img1.png" alt="">
+            <div class="cart-text">
+              <p>Menu Name</p>
+              <small>Price: $25.00</small>
+              <a href="">Remove</a>
+            </div>
+          </div>
+        </td>
+        <td><input type="number" value="1"></td>
+        <td>$25.00</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="cart-info">
+            <img src="image/img1.png" alt="">
+            <div class="cart-text">
+              <p>Menu Name</p>
+              <small>Price: $25.00</small>
+              <a href="">Remove</a>
+            </div>
+          </div>
+        </td>
+        <td><input type="number" value="1"></td>
+        <td>$25.00</td>
+      </tr>
+      <tr class="extra">
+        <td></td>
+        <td>Subtotal</td>
+        <td>$75.00</td>
+      </tr>
+      <tr class="extra">
+        <td></td>
+        <td>Shipping</td>
+        <td>$5.00</td>
+      </tr>
+      <tr class="extra">
+        <td></td>
+        <td>Total</td>
+        <td>$80.00</td>
+      </tr>
+    </table>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    feather.replace()
+  </script>
+</body>
+
+</html>
