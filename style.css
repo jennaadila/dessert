@@ -1,0 +1,304 @@
+:root {
+  --primary: #d4877d;
+  --secondary: #FFD9C0;
+  --bg: #ffe8e5;
+  --black: #111
+}
+html {scroll-behavior: smooth;}
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  box-sizing: border-box;
+  color: var(--black)
+}
+body {
+  background-color: var(--bg);
+}
+section {
+  min-height: 100vh;
+}
+h1 {font-size: 4em;}
+p {font-size: 1.6em;}
+h2 {font-size: 2.5rem}
+
+/* banner section  */
+#banner {
+  background: linear-gradient(rgba(1, 1, 0, 0.1), 80%, var(--bg)), url(image/cupcake.jpg);
+  background-size: cover;
+  background-position: center;
+  justify-content: space-between;
+  /* align-items: center; */
+  display: flex;
+}
+.content {
+  padding: 7rem 7% 0;
+  max-width: 70rem;
+}
+.button {
+  background-color: #ffe8e5;
+  padding: 0.8rem 2.8rem;
+  display: inline-block;
+  box-shadow: 3px 3px 3px rgba(1, 1, 1, 0.1);
+  border-radius: 5px;
+  margin-top: 1rem;
+  font-size: 1.5em;
+  color: var(--black);
+}
+.button:hover {
+  border: 0.1rem solid var(--black);
+}
+#banner h1 {
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+#banner span {color: var(--primary)}
+
+/* about */
+#about {
+  padding: 7rem 7% 0;
+}
+#about .vid iframe {
+  margin-top: 2rem;
+  width: 80%;
+  height: 70vh;
+}
+/* #about img {
+  margin-top: 2rem;
+  width: 100%;
+  height: 30rem;
+  object-position: center;
+  object-fit: cover;
+  border-radius: 1rem;
+} */
+/* .row {
+  display: flex; 
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+} */
+.about-text {
+  flex: 1 1 40rem;
+  padding-right: 2rem;
+}
+.about-img {flex-grow: 1;}
+
+/* menu */
+#menus {text-align: center; padding: 5rem;}
+.menu-box {
+  line-height: 1.3;
+  flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+}
+.menu-card {
+  /* flex-basis: 28vw; */
+  flex: 1 1 28vw;
+  transform: scale(0.8);
+  transition: 0.3s;
+  padding: 0.5rem 2rem;
+}
+.menu-card img {
+  width: 20vw;
+}
+.menu-card img:hover {
+  /* box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.5); */
+  -webkit-filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5))
+}
+.menu-card:hover {
+  transform: scale(0.9)
+}
+
+/* faq */
+/* hr {
+  height: 0.5rem;
+  background: var(--primary);
+  margin: auto; 
+  width: 50%;  
+}*/
+
+#faq {padding: 7rem 7% 0;}
+#faq h1 {text-align: center;}
+#faq h2 li {color: var(--primary)}
+.faq-card {padding: 2rem;}
+.faq-box {display: flex}
+.faq-box ol {margin: auto}
+
+#faq h1::after {
+  content: "";
+  display: block;
+  border-bottom: 0.5rem solid #d4877d;
+  transform: scaleX(0.2);
+}
+
+/* location */
+#location {padding:7rem 7% 0;}
+#location iframe {
+  width: 90%;
+  height: 60vh;
+}
+form {padding: 2rem 0;}
+form input, textarea, #occupation {
+  display:block; 
+  margin:0.5rem 0;
+  width: 70%
+}
+
+/* contacts */
+#contacts {
+  display: flex;
+  background: linear-gradient(rgba(255, 232, 229, 0.6), rgba(255, 232, 229, 0.6)), url(image/cupcake.jpg);
+  background-size: cover;
+  background-position: center;
+}
+.cont-box {margin: auto; text-align: center;}
+.socmed a:hover {
+  color: var(--primary);
+  cursor: pointer;
+}
+#contacts hr {
+  height: 0.5rem;
+  background: var(--primary);
+  margin: auto; 
+  width: 100%; 
+  border: none;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+
+/* navigation menu */
+nav {
+  display: flex;
+  position: fixed;
+  height: 4.5rem;
+  top: 0;
+  right: 0;
+  left: 0;
+  background-color: var(--bg);
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 5%;
+  z-index: 100000;
+}
+.nav-extra {display: flex; align-items: center;}
+.logo {
+  font-size: 2rem;
+  font-style: italic;
+}
+.logo span {color: #d4877d}
+.search-bar {
+  background-color: rgba(1, 1, 1, 0.1);
+  padding: 0.1rem 0.8rem;
+  border-radius: 20px;
+  align-items: center;
+  display: none;
+}
+.search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  max-width: 10rem;
+}
+
+.search-bar.active {
+  display: flex;
+  transition: 2s;
+}
+.search.hidden {display: none;}
+.menu a {
+  font-size: 1.3rem;
+  margin: 0 1rem;
+  display: inline-block;
+}
+#hamburger {display: none}
+.menu a::hover, .menu .active {
+  color: #d4877d
+}
+.menu a::after {
+  content: "";
+  display: block;
+  border-bottom: 0.1rem solid #d4877d;
+  transform: scaleX(0);
+  transition: 0.2s linear;
+}
+.menu a:hover::after, .menu .active::after {transform: scaleX(0.3)}
+
+/* big container */
+.big-container {padding: 7rem 7% 0;}
+
+/* cart */
+table {
+  width: 90%;
+  margin: auto;}
+th {
+  background-color: var(--primary);
+  font-size: 1.3rem;
+  padding: 0.5rem;
+}
+.cart-info img {
+  width: 6rem;
+  padding-right: 0.5rem
+}
+td a {
+  color: var(--primary);
+  display: block;
+}
+.cart-info {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 1rem 0.3rem;
+}
+td {
+  text-align: center;
+  border-bottom: 1px solid var(--primary);
+  border-collapse: collapse;
+  font-size: 110%;
+}
+td input {
+  width: 3rem
+}
+.extra td {
+  border: none;
+  padding: 0.3rem 0;
+}
+.extra td:nth-child(2) {text-align: left;}
+
+/* media queries */
+
+/*laptop*/
+@media (max-width: 1366px) {
+  html {
+    font-size: 75%;
+  }
+}
+
+/*tablet*/
+@media (max-width: 758px) {
+  html {
+    font-size: 60%;
+  }
+  #hamburger {display: inline-block;}
+  .menu {
+    position: absolute;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    background: linear-gradient(var(--bg), 70%, rgba(1, 1, 1, 0.1));
+    margin-top: 4.5rem;
+    transition: 0.5s ease-in-out;
+  }
+  .menu.active {right: 0;}
+  .menu a {display: block; margin: 1.3rem;}
+  .menu a::after {transform-origin: 0 0;}
+}
+
+/*mobile phone*/
+@media (max-width: 450px) {
+  html {
+    font-size: 55%;
+  }
+}
