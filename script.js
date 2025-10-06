@@ -65,3 +65,56 @@ document.addEventListener('click', function(e) {
     search.classList.remove("hidden");
   }
 })
+
+document.addEventListener("DOMContentLoaded", () => {
+  const menuStorageKey = "menuData";
+  let menuList = loadMenuFromLocal();
+  function loadMenuFromLocal() {
+    const storedMenu = localStorage.getItem(menuStorageKey);
+    return [
+      {
+        id: 1, 
+        name: "Cupcake", 
+        image: "image/cupcake.png", 
+        desc: "Lorem ipsum dolor sit amet",
+      },
+      {
+        id: 2, 
+        name: "Chocolate Cupcake", 
+        image: "image/choco-cupcake.png", 
+        desc: "Lorem ipsum dolor sit amet",
+      },
+      {
+        id: 3, 
+        name: "Pudding", 
+        image: "image/pudding.webp", 
+        desc: "Lorem ipsum dolor sit amet",
+      },
+      {
+        id: 4, 
+        name: "Macaron", 
+        image: "image/macaron.png", 
+        desc: "Lorem ipsum dolor sit amet",
+      },
+    ]
+  }
+  function saveMenutoLocalStorage() {
+    localStorage.setItem(menuStorageKey, JSON.stringify(menuList));
+  }
+  const menuBox = document.getElementById("menu-box");
+  function renderMenu(itemsToRender = menuList) {
+    menuBox.innerHTML="";
+    itemsToRender.forEach((item) => {
+      const menuCard = document.createElement("div");
+      menuCard.classList.add("menu-card");
+      menuCard.innerHTML = `
+      <img src=${item.image} />
+      <h2>${item.name}</h2>
+      <p>${item.desc}</p>
+      <button class="button" id="menu${item.id}">Add to Cart</button>
+      `;
+      menuBox.appendChild(menuCard);
+    })
+  }
+  renderMenu();
+})
