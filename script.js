@@ -77,24 +77,32 @@ document.addEventListener("DOMContentLoaded", () => {
         name: "Cupcake", 
         image: "image/cupcake.png", 
         desc: "Lorem ipsum dolor sit amet",
+        price: 25000,
+        quantity: 0
       },
       {
         id: 2, 
         name: "Chocolate Cupcake", 
         image: "image/choco-cupcake.png", 
         desc: "Lorem ipsum dolor sit amet",
+        price: 25000,
+        quantity: 0
       },
       {
         id: 3, 
         name: "Pudding", 
         image: "image/pudding.webp", 
         desc: "Lorem ipsum dolor sit amet",
+        price: 25000,
+        quantity: 0
       },
       {
         id: 4, 
         name: "Macaron", 
         image: "image/macaron.png", 
         desc: "Lorem ipsum dolor sit amet",
+        price: 25000,
+        quantity: 0
       },
     ]
   }
@@ -111,10 +119,35 @@ document.addEventListener("DOMContentLoaded", () => {
       <img src=${item.image} />
       <h2>${item.name}</h2>
       <p>${item.desc}</p>
-      <button class="button" id="menu${item.id}">Add to Cart</button>
+      <p class="price-display">IDR ${item.price}</p>
+      <button class="button add-cart-btn" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}">Add to Cart</button>
       `;
       menuBox.appendChild(menuCard);
     })
   }
+  function addToCart(item) {
+    // let cart = JSON.parse(localStorage.getItem(menuStorageKey));
+    let cart = loadMenuFromLocal();
+    const existing = cart.find(i => id === item.id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push(item);
+    }
+    localStorage.setItem(menuStorageKey, JSON.stringify(cart));
+    console.log(cart);
+  }
   renderMenu();
+  document.querySelectorAll(".add-cart-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = {
+        id: btn.dataset.id,
+        name: btn.dataset.name,
+        price: Number(btn.dataset.price),
+        quantity: 1
+      };
+      addToCart(item);
+    })
+  });
+  
 })

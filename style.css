@@ -111,6 +111,18 @@ h2 {font-size: 2.5rem}
   transform: scale(0.9)
 }
 
+.price-display {
+  color:#d4877d;
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.add-cart-btn:hover {
+  background-color: #d4877d;
+  color:white;
+  cursor: pointer;
+} 
+
 /* faq */
 /* hr {
   height: 0.5rem;
